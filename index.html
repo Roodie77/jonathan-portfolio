@@ -411,6 +411,23 @@
     @keyframes bulb-pop { 0% { transform: scale(1); } 40% { transform: scale(1.3) rotate(-7deg); } 100% { transform: scale(1); } }
     @keyframes cursor-blink { 50% { opacity: 0; } }
 
+    .solo { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: center; padding: 28px; background: var(--surface); border: 1px solid var(--line); }
+    .trailer { position: relative; aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+    .trailer video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .trailer-sound { position: absolute; right: 12px; bottom: 12px; padding: 7px 12px; color: #fff; font: inherit; font-size: 0.75rem; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; cursor: pointer; backdrop-filter: blur(4px); }
+    .trailer-sound:hover, .trailer-sound:focus-visible { border-color: var(--cyan); color: var(--cyan); }
+    .solo-info h3 { margin: 14px 0 12px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.05; }
+    .solo-info p { margin: 0 0 14px; color: var(--muted); max-width: 52ch; }
+    .solo-info .solo-hook { color: var(--ink); font-size: 1.15rem; font-weight: 700; }
+    .solo-info .solo-note { margin: 14px 0 0; font-size: 0.8rem; }
+    .solo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .solo-tags li { padding: 5px 11px; font-size: 0.78rem; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; }
+
+    @media (max-width: 700px) {
+      .solo { grid-template-columns: 1fr; gap: 26px; padding: 18px; }
+      .trailer { width: min(100%, 320px); margin: 0 auto; }
+    }
+
     @media (max-width: 700px) {
       .shell { width: min(100% - 28px, 540px); }
       header { flex-wrap: wrap; align-items: flex-start; gap: 16px; }
@@ -446,6 +463,7 @@
       <a class="mark" href="#top">JA / 2026</a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
+        <a href="#solo">Solo</a>
         <a href="#services">What I do</a>
         <a href="#api">API</a>
         <a href="#claims">Insuretech</a>
@@ -527,6 +545,35 @@
           <article class="project"><span class="project-number">02 / SHIP</span><div class="project-gallery"><img class="project-image" src="project-2-1.jpg" alt="Project Two screenshot 1"><img class="project-image" src="project-2-2.jpg" alt="Project Two screenshot 2"><img class="project-image" src="project-2-3.jpg" alt="Project Two screenshot 3"><img class="project-image" src="project-2-4.jpg" alt="Project Two screenshot 4"></div><h3>Event Booking API</h3><p>Built in the company of amazing tech fellows at Bethechified.</p></article>
           <article class="project"><span class="project-number">03 / EXPLORE</span><h3>More on GitHub</h3><p>For experiments, collaborations or case studies, head to my <a href="https://github.com/Roodie77" target="_blank" rel="noreferrer" style="color: var(--cyan);">GitHub</a>.</p></article>
         </div>
+      </section>
+
+      <section id="solo" aria-labelledby="solo-title">
+        <p class="section-label">Solo projects</p>
+        <h2 id="solo-title">Built on my own.</h2>
+        <article class="solo">
+          <div class="trailer">
+            <video id="lagos-trailer" src="lagos-traffic-trailer.mp4" poster="lagos-traffic-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Lagos Traffic game trailer"></video>
+            <button class="trailer-sound" type="button" aria-pressed="false">Sound on</button>
+          </div>
+          <div class="solo-info">
+            <span class="project-number">01 / GAME</span>
+            <h3>Lagos Traffic</h3>
+            <p class="solo-hook">Lagos in your pocket. Can you survive the go-slow?</p>
+            <p>Get behind the wheel of a yellow danfo and fight for passengers on Ikorodu Road. Jump on an okada and squeeze through gaps no car would dare. Talk your way past the police checkpoint, or don't. Every trip pays, and the cash goes straight into your garage.</p>
+            <p>Save up long enough and you can trade the bus for a Lambo, an Urus or a Rolls-Royce Ghost. Then take it to the Supercar GP: 8 laps at 280 km/h with a cash prize for the winner.</p>
+            <ul class="solo-tags" aria-label="Game features">
+              <li>Danfo driver</li>
+              <li>Okada hustle</li>
+              <li>Supercar garage</li>
+              <li>Supercar GP</li>
+            </ul>
+            <div class="btn-row">
+              <!-- TODO: replace href="#" with the game's play link -->
+              <a class="button" href="#" target="_blank" rel="noreferrer">Play free in your browser →</a>
+            </div>
+            <p class="solo-note">Free to play, no download. Launches 1 January 2027. Designed and built solo, from gameplay to the trailer.</p>
+          </div>
+        </article>
       </section>
 
       <section id="services" aria-labelledby="services-title">
@@ -1255,6 +1302,19 @@ api $INS</pre><button class="copy" type="button" aria-label="Copy these commands
         if (!details.open || frame.firstChild) return;
         // Created on first open so the 480 KB PDF is not downloaded unless someone asks for it.
         frame.innerHTML = '<object data="roodie-api-curl-guide.pdf#view=FitH" type="application/pdf" aria-label="Roodie API curl guide (PDF)"><p>Your browser cannot show PDFs inline. <a href="roodie-api-curl-guide.pdf" download>Download the guide</a> instead.</p></object>';
+      });
+    })();
+
+    // Lagos Traffic trailer: browsers only autoplay muted video, so sound is opt-in.
+    (() => {
+      const video = document.querySelector("#lagos-trailer");
+      const toggle = document.querySelector(".trailer-sound");
+      if (!video || !toggle) return;
+      toggle.addEventListener("click", () => {
+        video.muted = !video.muted;
+        if (!video.muted) video.play();
+        toggle.textContent = video.muted ? "Sound on" : "Sound off";
+        toggle.setAttribute("aria-pressed", String(!video.muted));
       });
     })();
   </script>
