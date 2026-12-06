@@ -250,11 +250,11 @@
     h2 { margin: 0 0 34px; font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1; }
 
     .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .project { min-height: 210px; padding: 24px; background: var(--surface); border: 1px solid var(--line); transition: transform 180ms ease, border-color 180ms ease; }
-    .project:hover { transform: translateY(-5px); border-color: var(--cyan); }
-    .project-number { color: var(--cyan); font-size: 0.8rem; }
+    .project { min-height: 210px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(160deg, rgba(83, 246, 255, 0.05), transparent 45%), var(--surface); backdrop-filter: blur(12px); transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+    .project:hover { transform: translateY(-5px); border-color: rgba(83, 246, 255, 0.5); box-shadow: 0 24px 60px -30px rgba(83, 246, 255, 0.4); }
+    .project-number { display: inline-block; padding: 3px 10px; color: var(--cyan); font-size: 0.72rem; letter-spacing: 0.1em; border: 1px solid var(--line); border-radius: 999px; }
     .project-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 18px 0 22px; }
-    .project-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+    .project-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
     .project-gallery + h3 { margin: 0 0 8px; }
     .project h3 { margin: 48px 0 8px; font-size: 1.25rem; }
     .project p { margin: 0; color: var(--muted); font-size: 0.92rem; }
@@ -411,21 +411,70 @@
     @keyframes bulb-pop { 0% { transform: scale(1); } 40% { transform: scale(1.3) rotate(-7deg); } 100% { transform: scale(1); } }
     @keyframes cursor-blink { 50% { opacity: 0; } }
 
-    .solo { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: center; padding: 28px; background: var(--surface); border: 1px solid var(--line); }
-    .trailer { position: relative; aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
-    .trailer video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* Showcase cards: the featured MoneyGuard card and the Roodietech products. */
+    .showcase {
+      position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center;
+      margin-bottom: 18px; padding: clamp(18px, 2.6vw, 30px); border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(150deg, rgba(83, 246, 255, 0.07), transparent 38%), linear-gradient(330deg, rgba(255, 79, 216, 0.06), transparent 40%), var(--surface);
+      backdrop-filter: blur(14px); box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.7);
+      transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+    }
+    .showcase:hover { border-color: rgba(83, 246, 255, 0.45); box-shadow: 0 30px 90px -36px rgba(83, 246, 255, 0.35); }
+    .showcase.flip > .showcase-media { order: 2; }
+    .showcase.tall { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+    .showcase-media { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #000; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6); }
+    .showcase-media.wide { aspect-ratio: 16 / 9; }
+    .showcase-media iframe, .showcase-media video, .showcase-media img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+
+    .trailer { aspect-ratio: 9 / 16; border-radius: 26px; }
     .trailer-sound { position: absolute; right: 12px; bottom: 12px; padding: 7px 12px; color: #fff; font: inherit; font-size: 0.75rem; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; cursor: pointer; backdrop-filter: blur(4px); }
     .trailer-sound:hover, .trailer-sound:focus-visible { border-color: var(--cyan); color: var(--cyan); }
-    .solo-info h3 { margin: 14px 0 12px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.05; }
-    .solo-info p { margin: 0 0 14px; color: var(--muted); max-width: 52ch; }
-    .solo-info .solo-hook { color: var(--ink); font-size: 1.15rem; font-weight: 700; }
-    .solo-info .solo-note { margin: 14px 0 0; font-size: 0.8rem; }
-    .solo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
-    .solo-tags li { padding: 5px 11px; font-size: 0.78rem; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; }
 
-    @media (max-width: 700px) {
-      .solo { grid-template-columns: 1fr; gap: 26px; padding: 18px; }
+    /* A browser window around the NaijaQR screenshot. */
+    .browser-frame { padding-top: 30px; background: #0b1220; }
+    .browser-frame::before { position: absolute; top: 11px; left: 14px; width: 8px; height: 8px; border-radius: 50%; content: ""; background: #ff5f57; box-shadow: 14px 0 #febc2e, 28px 0 #28c840; }
+    .browser-frame::after { position: absolute; top: 7px; left: 64px; right: 14px; height: 16px; padding-left: 10px; border-radius: 999px; content: attr(data-url); color: #8193a6; font-size: 0.62rem; line-height: 16px; background: rgba(255, 255, 255, 0.07); }
+    .browser-frame img { aspect-ratio: 16 / 10; height: auto; }
+
+    .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; color: var(--cyan); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; background: rgba(83, 246, 255, 0.06); }
+    .kicker::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: currentColor; box-shadow: 0 0 10px currentColor; }
+    .showcase-info h3 {
+      margin: 16px 0 10px; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1; letter-spacing: -0.02em;
+      background: linear-gradient(95deg, var(--ink) 30%, var(--cyan) 75%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .showcase-info p { margin: 0 0 14px; color: var(--muted); max-width: 56ch; }
+    .showcase-info .hook { margin-bottom: 16px; color: var(--ink); font-size: clamp(1.08rem, 1.6vw, 1.25rem); font-weight: 700; line-height: 1.35; }
+    .showcase-info .note { margin: 16px 0 0; font-size: 0.8rem; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 6px; }
+    .stat { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(83, 246, 255, 0.035); }
+    .stat b { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--cyan); font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 0.75rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .chips li { padding: 5px 12px; font-size: 0.76rem; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.03); }
+    .showcase .btn-row .button { border-radius: 999px; }
+    .button.solid { background: var(--cyan); color: #041019; }
+    .button.solid:hover, .button.solid:focus-visible { box-shadow: 0 0 34px rgba(83, 246, 255, 0.55); }
+    [data-theme="light"] .button.solid { color: #fff; }
+
+    /* Roodietech Enterprises brand header. */
+    .brand-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 34px; }
+    .brand-mark { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 22px; color: #041019; font-family: Impact, "Arial Narrow", sans-serif; font-size: 2.4rem; background: linear-gradient(135deg, var(--cyan), var(--pink)); box-shadow: 0 0 40px rgba(83, 246, 255, 0.3); }
+    [data-theme="light"] .brand-mark { color: #fff; }
+    .brand-head h2 { margin: 0 0 6px; }
+    .brand-head p { margin: 0; color: var(--muted); max-width: 62ch; }
+
+    @media (max-width: 860px) {
+      .showcase, .showcase.tall { grid-template-columns: 1fr; }
+      .showcase.flip > .showcase-media { order: 0; }
       .trailer { width: min(100%, 320px); margin: 0 auto; }
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      .stat { padding: 10px; }
+      .stat b { font-size: 1.25rem; }
+      .brand-mark { width: 58px; height: 58px; font-size: 1.9rem; border-radius: 18px; }
     }
 
     @media (max-width: 700px) {
@@ -463,7 +512,7 @@
       <a class="mark" href="#top">JA / 2026</a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
-        <a href="#solo">Solo</a>
+        <a href="#roodietech">Roodietech</a>
         <a href="#services">What I do</a>
         <a href="#api">API</a>
         <a href="#claims">Insuretech</a>
@@ -540,6 +589,33 @@
       <section id="work" aria-labelledby="work-title">
         <p class="section-label">Selected work</p>
         <h2 id="work-title">A few things in motion.</h2>
+
+        <article class="showcase" aria-labelledby="moneyguard-title">
+          <div class="showcase-media wide">
+            <iframe src="https://www.youtube-nocookie.com/embed/ghwjatYxthY?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=ghwjatYxthY&amp;playsinline=1&amp;rel=0" title="MoneyGuard demo video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="showcase-info">
+            <span class="kicker">Featured · Fintech · AI</span>
+            <h3 id="moneyguard-title">MoneyGuard</h3>
+            <p class="hook">Know the chance your money lasts, not just a number.</p>
+            <p>MoneyGuard tells you what you can safely spend until your next income. Its survival forecast replays the days ahead thousands of times from your own spending, then tells you the chance you run out, the biggest purchase that's still safe, and the risk of the one you're eyeing.</p>
+            <p>Ask the AI assistant "Can I afford a ₦40,000 phone?" and it answers from the forecast. It is never allowed to make up a number: every figure it says is checked against the engine first.</p>
+            <div class="stats" aria-label="MoneyGuard by the numbers">
+              <div class="stat"><b>44</b><span>API endpoints</span></div>
+              <div class="stat"><b>316</b><span>automated tests</span></div>
+              <div class="stat"><b>60</b><span>days of your spending it learns from</span></div>
+            </div>
+            <ul class="chips" aria-label="Built with">
+              <li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>JWT auth</li><li>Monte Carlo forecast</li><li>Ollama AI</li><li>Cloudinary</li>
+            </ul>
+            <div class="btn-row">
+              <a class="button solid" href="https://money-guard-xi.vercel.app/" target="_blank" rel="noreferrer">Try the live app →</a>
+              <a class="button ghost" href="https://github.com/Roodie77/moneyguard-api" target="_blank" rel="noreferrer">View the code</a>
+            </div>
+            <p class="note">I authored the backend, with Jonluis Paa Kojo Classpeter and Chioma Ikeh. The web app was built by the frontend team.</p>
+          </div>
+        </article>
+
         <div class="project-grid">
           <article class="project"><span class="project-number">01 / BUILD</span><h3>Event Platform API</h3><p>An event platform API that creates, updates, deletes and lists events, and can fetch any event by its ID. Increments are handled atomically. My best one yet.</p></article>
           <article class="project"><span class="project-number">02 / SHIP</span><div class="project-gallery"><img class="project-image" src="project-2-1.jpg" alt="Project Two screenshot 1"><img class="project-image" src="project-2-2.jpg" alt="Project Two screenshot 2"><img class="project-image" src="project-2-3.jpg" alt="Project Two screenshot 3"><img class="project-image" src="project-2-4.jpg" alt="Project Two screenshot 4"></div><h3>Event Booking API</h3><p>Built in the company of amazing tech fellows at Bethechified.</p></article>
@@ -547,30 +623,57 @@
         </div>
       </section>
 
-      <section id="solo" aria-labelledby="solo-title">
-        <p class="section-label">Solo projects</p>
-        <h2 id="solo-title">Built on my own.</h2>
-        <article class="solo">
-          <div class="trailer">
+      <section id="roodietech" aria-labelledby="roodietech-title">
+        <p class="section-label">My brand</p>
+        <div class="brand-head">
+          <div class="brand-mark" aria-hidden="true">R</div>
+          <div>
+            <h2 id="roodietech-title">Roodietech Enterprises.</h2>
+            <p>My own studio. I design, build and ship products made for Nigerians, from a game about our roads to tools that help small businesses get found.</p>
+          </div>
+        </div>
+
+        <article class="showcase tall" aria-labelledby="lagos-title">
+          <div class="showcase-media trailer">
             <video id="lagos-trailer" src="lagos-traffic-trailer.mp4" poster="lagos-traffic-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Lagos Traffic game trailer"></video>
             <button class="trailer-sound" type="button" aria-pressed="false">Sound on</button>
           </div>
-          <div class="solo-info">
-            <span class="project-number">01 / GAME</span>
-            <h3>Lagos Traffic</h3>
-            <p class="solo-hook">Lagos in your pocket. Can you survive the go-slow?</p>
+          <div class="showcase-info">
+            <span class="kicker">Game · Free in your browser</span>
+            <h3 id="lagos-title">Lagos Traffic</h3>
+            <p class="hook">Lagos in your pocket. Can you survive the go-slow?</p>
             <p>Get behind the wheel of a yellow danfo and fight for passengers on Ikorodu Road. Jump on an okada and squeeze through gaps no car would dare. Talk your way past the police checkpoint, or don't. Every trip pays, and the cash goes straight into your garage.</p>
             <p>Save up long enough and you can trade the bus for a Lambo, an Urus or a Rolls-Royce Ghost. Then take it to the Supercar GP: 8 laps at 280 km/h with a cash prize for the winner.</p>
-            <ul class="solo-tags" aria-label="Game features">
+            <ul class="chips" aria-label="Game features">
               <li>Danfo driver</li>
               <li>Okada hustle</li>
               <li>Supercar garage</li>
               <li>Supercar GP</li>
             </ul>
             <div class="btn-row">
-              <a class="button" href="https://www.lagostrafficgame.com/" target="_blank" rel="noreferrer">Play free in your browser →</a>
+              <a class="button solid" href="https://www.lagostrafficgame.com/" target="_blank" rel="noreferrer">Play free in your browser →</a>
             </div>
-            <p class="solo-note">Free to play, no download. Launches 1 January 2027. Designed and built solo, from gameplay to the trailer.</p>
+            <p class="note">Free to play, no download. Launches 1 January 2027. Designed and built solo, from gameplay to the trailer.</p>
+          </div>
+        </article>
+
+        <article class="showcase flip" aria-labelledby="naijaqr-title">
+          <a class="showcase-media browser-frame" data-url="naijaqr.com" href="https://www.naijaqr.com/" target="_blank" rel="noreferrer" aria-label="Open NaijaQR">
+            <img src="naijaqr-preview.jpg" alt="The NaijaQR home page: 'One scan and they've found you.' beside a friendly 3D robot" loading="lazy" width="960" height="600">
+          </a>
+          <div class="showcase-info">
+            <span class="kicker">Business tool · Free</span>
+            <h3 id="naijaqr-title">NaijaQR</h3>
+            <p class="hook">One scan and they've found you.</p>
+            <p>Free QR codes made for Nigerian businesses. Put your WhatsApp, bank account details, menu, website or WiFi behind one code. Customers point a camera at it, and that's the whole job.</p>
+            <p>Pick your colours and style, drop your logo in the middle, and download a sharp PNG or SVG ready for stickers, receipts or a shop banner. Save a code to your account to change where it points after it's printed and see how many times it's been scanned.</p>
+            <ul class="chips" aria-label="NaijaQR features">
+              <li>WhatsApp</li><li>Bank details</li><li>WiFi</li><li>Business cards</li><li>Your logo</li><li>Scan counts</li>
+            </ul>
+            <div class="btn-row">
+              <a class="button solid" href="https://www.naijaqr.com/" target="_blank" rel="noreferrer">Make a free QR code →</a>
+            </div>
+            <p class="note">Codes are generated in your browser and never expire.</p>
           </div>
         </article>
       </section>
